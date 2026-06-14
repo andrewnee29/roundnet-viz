@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html = """<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -20,7 +20,6 @@
         }
         h3 { font-size: 1.1em; color: #555; margin-top: 32px; margin-bottom: 4px; }
         p { line-height: 1.7; color: #444; margin-bottom: 16px; }
-        .subtitle { color: #888; font-size: 1.1em; margin-bottom: 32px; }
         .chart-frame {
             width: 100%; border: none; border-radius: 8px;
             background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
@@ -36,22 +35,17 @@
 </head>
 <body>
     <h1>Roundnet Open Rankings: An ELO Story</h1>
-    <p class="subtitle">An interactive analysis of USA Roundnet competitive data — 3,942 players, 310,000+ tournament appearances, 2021–2026.</p>
     <hr>
     <h2>Assignment Visualizations</h2>
-    <h3>1. Current ELO Distribution</h3>
-    <span class="tag">Interactive</span>
-    <p>Density curve of all 1,759 ranked players with tier shading. Drag to brush-select a rating range and see the player count update.</p>
-    <iframe src="chart1_elo_distribution.html" class="chart-frame" height="420"></iframe>
-    <h3>2. ELO Distribution and First Tournament Year</h3>
+    <h3>1. ELO Distribution and First Tournament Year</h3>
     <span class="tag">Interactive</span>
     <p>Brush-select an ELO range on the density curve to filter the bar chart below showing when players in that range first started competing.</p>
     <iframe src="chart1_2_elo_first_year.html" class="chart-frame" height="700"></iframe>
-    <h3>3. Player Retention by Entry Year</h3>
+    <h3>2. Player Retention by Entry Year</h3>
     <span class="tag">Heatmap</span>
     <p>Of all players who first competed in a given year, what % returned 1, 2, or 3 years later? Incomplete cohorts excluded.</p>
     <iframe src="chart2_retention.html" class="chart-frame" height="320"></iframe>
-    <h3>4. Player Rank Trajectories Over Time</h3>
+    <h3>3. Player Rank Trajectories Over Time</h3>
     <span class="tag">Interactive</span>
     <p>Type a player name to see their rank trajectory. Hover over dots for tournament details including ELO change and rank at time.</p>
     <iframe src="chart3_trajectories.html" class="chart-frame" height="620"></iframe>
@@ -71,7 +65,12 @@
     <iframe src="explore3_consistency.html" class="chart-frame" height="650"></iframe>
     <hr>
     <p style="color:#aaa; font-size:0.85em; text-align:center;">
-        Data source: USA Roundnet Open Rankings · Analysis date: June 2026
+        Data source: USA Roundnet Open Rankings Â· Analysis date: June 2026
     </p>
 </body>
-</html>
+</html>"""
+
+with open('index.html', 'w') as f:
+    f.write(html)
+
+print("Saved index.html")
