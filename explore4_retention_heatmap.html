@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "strokeWidth": 0}, "axis": {"labelFontSize": 11, "titleFontSize": 12}}, "layer": [{"data": {"name": "data-bf9e858e07fe2e8b1a78c8e14709dbf0"}, "mark": {"type": "rect", "stroke": "white", "strokeWidth": 2}, "encoding": {"color": {"field": "pct_return", "legend": null, "scale": {"domain": [0, 100], "scheme": "greens"}, "type": "quantitative"}, "tooltip": [{"field": "Entry Year", "title": "Entry Year", "type": "ordinal"}, {"field": "years_later", "title": "Years Later", "type": "ordinal"}, {"field": "pct_return", "format": ".1f", "title": "% Returned", "type": "quantitative"}, {"field": "returned", "title": "Came Back", "type": "quantitative"}, {"field": "total", "title": "Total Players", "type": "quantitative"}], "x": {"axis": {"labelAngle": 0}, "field": "Entry Year", "title": "Entry Year", "type": "ordinal"}, "y": {"field": "years_later", "sort": ["+1 Year", "+2 Years", "+3 Years"], "title": "Years Later", "type": "ordinal"}}}, {"data": {"name": "data-bf9e858e07fe2e8b1a78c8e14709dbf0"}, "mark": {"type": "text", "fontSize": 14, "fontWeight": "bold"}, "encoding": {"color": {"condition": {"test": "datum.pct_return >= 55", "value": "white"}, "value": "#333333"}, "text": {"field": "pct_str", "type": "nominal"}, "x": {"field": "Entry Year", "type": "ordinal"}, "y": {"field": "years_later", "sort": ["+1 Year", "+2 Years", "+3 Years"], "type": "ordinal"}}}, {"data": {"name": "data-c662942af019ca2fa2b7c68eba4f874b"}, "mark": {"type": "rect", "aria": false, "fill": "transparent", "stroke": "#e15759", "strokeDash": [4, 3], "strokeWidth": 2.5}, "encoding": {"x": {"field": "Entry Year", "type": "ordinal"}, "y": {"field": "years_later", "sort": ["+1 Year", "+2 Years", "+3 Years"], "type": "ordinal"}}}, {"data": {"name": "data-6622fa8e4b39459258869d7d04c6dc05"}, "mark": {"type": "text", "align": "center", "baseline": "bottom", "color": "#e15759", "dy": -5, "fontSize": 9, "fontStyle": "italic"}, "encoding": {"text": {"field": "label", "type": "nominal"}, "x": {"field": "Entry Year", "type": "ordinal"}, "y": {"value": 0}}}], "height": 200, "title": {"text": "Player Retention by Entry Year: Do New Players Come Back?", "fontSize": 15, "subtitle": "% of players who first competed in a given year and returned 1, 2, or 3 years later. Darker green = higher retention (legend rendering unavailable in this Altair version). Incomplete cohorts excluded.", "subtitleFontSize": 12}, "width": 500, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-bf9e858e07fe2e8b1a78c8e14709dbf0": [{"Entry Year": "2021", "years_later": "+1 Year", "pct_return": 77.5, "total": 432, "returned": 335, "pct_str": "78%"}, {"Entry Year": "2021", "years_later": "+2 Years", "pct_return": 58.6, "total": 432, "returned": 253, "pct_str": "59%"}, {"Entry Year": "2021", "years_later": "+3 Years", "pct_return": 44.4, "total": 432, "returned": 192, "pct_str": "44%"}, {"Entry Year": "2022", "years_later": "+1 Year", "pct_return": 63.2, "total": 438, "returned": 277, "pct_str": "63%"}, {"Entry Year": "2022", "years_later": "+2 Years", "pct_return": 46.6, "total": 438, "returned": 204, "pct_str": "47%"}, {"Entry Year": "2022", "years_later": "+3 Years", "pct_return": 28.1, "total": 438, "returned": 123, "pct_str": "28%"}, {"Entry Year": "2023", "years_later": "+1 Year", "pct_return": 65.1, "total": 370, "returned": 241, "pct_str": "65%"}, {"Entry Year": "2023", "years_later": "+2 Years", "pct_return": 42.2, "total": 370, "returned": 156, "pct_str": "42%"}, {"Entry Year": "2024", "years_later": "+1 Year", "pct_return": 55.7, "total": 332, "returned": 185, "pct_str": "56%"}], "data-c662942af019ca2fa2b7c68eba4f874b": [{"Entry Year": "2021", "years_later": "+1 Year"}, {"Entry Year": "2021", "years_later": "+2 Years"}, {"Entry Year": "2021", "years_later": "+3 Years"}], "data-6622fa8e4b39459258869d7d04c6dc05": [{"Entry Year": "2021", "years_later": "+1 Year", "label": "Ranking system launch year"}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>
